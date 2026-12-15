@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Cite the undergraduate thesis for the model study and identify these files as a later numerical reproduction."
+type: dataset
+title: "Numerical reproduction and diagnostics for a free fermionic chain"
+authors:
+  - family-names: Bhakta
+    given-names: Prosanto
+version: "1.0"
+references:
+  - type: thesis
+    authors:
+      - family-names: Bhakta
+        given-names: Prosanto
+    title: "Page Curve Like Entanglement Dynamics in Many-Body Quantum Systems: A Study of a Free Fermionic Model"
+    year: 2026
+    institution:
+      name: "Independent University, Bangladesh"
+  - type: article
+    title: "Page curve entanglement dynamics in an analytically solvable model"
+    authors:
+      - family-names: Kehrein
+        given-names: Stefan
+    doi: "10.1103/PhysRevB.109.224308"
+    year: 2024
