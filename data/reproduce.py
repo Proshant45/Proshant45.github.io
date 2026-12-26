@@ -12,6 +12,10 @@ from scipy.special import entr
 
 root = Path(sys.argv[1])
 out = Path(sys.argv[2])
+if not __debug__:
+    raise SystemExit("Run without -O to enable numerical checks")
+if not (root / "mps_page_curve_tutorial.ipynb").is_file():
+    raise SystemExit("The six-site benchmark needs the MPS notebook from calculations.zip")
 out.mkdir(exist_ok=True, parents=True)
 
 def notebook(name, indices):
@@ -82,7 +86,7 @@ for name, configs in [
     ("bath", [(50,n,.65,1,np.linspace(0,350,175)) for n in [75,100,200,300,10000]]),
     ("controls", [(50,n,g,5,np.array([.06,.12,.18,.24])*255/(4*g*g))
                    for n in [500,1000] for g in [.4,.55,.65,.8]]),
-    ("grid", [(50,1000,.5,4,np.arange(0,51,.25))])]:
+    ("grid", [(50,1000,.5,4,np.linspace(0,51,205))])]:
     with (out/(name+'.csv')).open('w',newline='') as file:
         writer=csv.writer(file)
         writer.writerow(header)
@@ -90,8 +94,9 @@ for name, configs in [
             rows=list(series(*args))
             print(name,args[:4],min(rows,key=lambda r:r[6]-r[8]))
             writer.writerows([[round(float(x),10) for x in row] for row in rows])
-if (root/'mps_page_curve_tutorial.ipynb').exists():
-    a = notebook('mps_page_curve_tutorial',[1,5,7,9,11,13,15,16,18,19,21,22])
-    exact,tebd,ref = a['svn_ed'],a['svn_mps1'],a['peschel_1']['S_vN']
-    assert max(abs(exact-ref)) < 1e-10 and max(abs(tebd-ref)) < .01
-    np.savetxt(out/'benchmark.csv',np.c_[a['times1'],exact,ref,tebd],delimiter=',',header='t,exact,correlation,tebd',comments='',fmt='%.12g')
+
+a = notebook('mps_page_curve_tutorial',[1,5,7,9,11,13,15,16,18,19,21,22])
+exact,tebd,ref = a['svn_ed'],a['svn_mps1'],a['peschel_1']['S_vN']
+assert max(abs(exact-ref)) < 1e-10 and max(abs(tebd-ref)) < .01
+np.testing.assert_allclose(a['m_mps1'], a['m_ed'], rtol=0, atol=1e-3)
+np.savetxt(out/'benchmark.csv',np.c_[a['times1'],exact,ref,tebd],delimiter=',',header='t,exact,correlation,tebd',comments='',fmt='%.12g')

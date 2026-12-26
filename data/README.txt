@@ -13,6 +13,15 @@ The tridiagonal implementation, diagnostics, figures and notes were prepared
 with AI assistance for the portfolio after the thesis. These are new runs,
 not archived outputs or claims that the diagnostics were in the thesis.
 
+Version 1.2 updates the simulation cache, saved model checks and entropy
+calls. Both PageCurveSimulation.reyni_entropy(C_sys) and the instance
+method work. After changing model parameters, run again or load matching
+results before saving. The six reference tables are unchanged from 1.1.
+
+The grid includes t=51 and the six-site benchmark measures the
+final state after each complete time step. Use a fresh results directory and both
+notebook extracts from this release.
+
 Run from the extracted directory with Python 3.11.15 on Linux.
 Only execute trusted code. Both scripts execute selected notebook cells.
 Use normal Python without -O so verification assertions remain enabled.

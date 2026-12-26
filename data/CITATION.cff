@@ -5,7 +5,7 @@ title: "Numerical reproduction and diagnostics for a free fermionic chain"
 authors:
   - family-names: Bhakta
     given-names: Prosanto
-version: "1.0"
+version: "1.2"
 references:
   - type: thesis
     authors:

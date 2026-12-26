@@ -6,6 +6,8 @@ import numpy as np
 from scipy.special import entr
 from scipy.integrate import quad
 from scipy.optimize import brentq
+if not __debug__:
+    raise SystemExit("Run without -O to enable numerical checks")
 out=Path(sys.argv[2])
 cells=json.loads((Path(sys.argv[1])/'fermionic_entanglement.ipynb').read_text())['cells']
 for i in [1,2,4]:
@@ -47,6 +49,8 @@ c=load('controls').reshape(2,4,4,11)
 np.testing.assert_allclose(c[0,:,:,4:],c[1,:,:,4:],rtol=0,atol=1e-8)
 print('matched times residuals',c[0,:,:,6]-c[0,:,:,8])
 grid=load('grid')
+np.testing.assert_array_equal(grid[:,4], np.arange(205) / 4)
+verify(grid[-1])
 print('fine grid',grid[np.argmin(grid[:,6]-grid[:,8])])
 bath=load('bath').reshape(5,175,11)
 for x in bath:
